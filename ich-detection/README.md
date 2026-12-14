@@ -36,22 +36,28 @@ python src/train.py   --splits /kaggle/working/splits.csv --png_dir /kaggle/work
 python src/evaluate.py --splits /kaggle/working/splits.csv --png_dir /kaggle/working/png --weights /kaggle/working/best_model.pt --out_dir results
 ```
 
-## Results
+## Results (pilot run)
 
-<!-- Replace this table with your own numbers from results/metrics.csv -->
-
-Subset: N images from N patients, 85/15 patient-level split, 5 epochs.
+Pilot run on a small random subset: **5,000 slices from 4,300 patients**,
+85/15 patient-level split, **1 epoch** on a Kaggle T4 GPU.
 
 | Label | Positives (val) | Log loss | AUC |
 |---|---|---|---|
-| any | | | |
-| epidural | | | |
-| intraparenchymal | | | |
-| intraventricular | | | |
-| subarachnoid | | | |
-| subdural | | | |
+| any | 121 | 0.271 | 0.919 |
+| epidural | 2 | 0.019 | 0.843* |
+| intraparenchymal | 49 | 0.165 | 0.923 |
+| intraventricular | 27 | 0.113 | 0.918 |
+| subarachnoid | 35 | 0.147 | 0.867 |
+| subdural | 58 | 0.210 | 0.875 |
+
+\*Only 2 epidural slices in validation, so this number is not reliable.
+
+Accuracy is misleading here: always predicting "no epidural" would score 99.7%.
 
 ![ROC curves](results/roc_curves.png)
+
+**Next step:** train on 40,000+ slices for 5 epochs, which the code supports
+(`--n_images 40000 --epochs 5`).
 
 ## Lessons / pitfalls handled
 
